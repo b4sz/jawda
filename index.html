@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جودة — جهّز فيديوك لتيك توك</title>
+<meta name="description" content="ارفع دقة مقطعك إلى 1080p بجودة عالية قبل نشره على تيك توك. المعالجة داخل جوالك والفيديو ما يطلع من جهازك.">
+<style>
+:root{--bg:#EDEFF7;--ink:#14172B;--mute:#565b7e;--acc:#3A3FEF;--onacc:#fff;--line:#C9CDE3;--card:#fff;--ok:#0F7B55;--err:#B3261E}
+@media (prefers-color-scheme:dark){:root{--bg:#12142A;--ink:#EDEFF9;--mute:#9aa0cc;--acc:#8E92FF;--onacc:#12142A;--line:#2B2F55;--card:#1A1D3B;--ok:#4FD1A1;--err:#FF8A80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.7;min-height:100vh;padding:max(1.5rem,env(safe-area-inset-top)) 1.25rem max(2rem,env(safe-area-inset-bottom))}
+main{max-width:30rem;margin:0 auto}
+h1{font-size:clamp(4.5rem,24vw,8rem);font-weight:900;line-height:1.1;margin:2rem 0 1.5rem;text-align:center;letter-spacing:0;animation:focus 1.4s ease-out both}
+@keyframes focus{from{filter:blur(14px);opacity:.4}to{filter:blur(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+.row{display:flex;gap:.5rem}
+input[type=url]{flex:1;min-width:0;font:inherit;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:.75rem;background:var(--card);color:var(--ink);direction:ltr;text-align:left}
+input[type=url]::placeholder{direction:rtl;text-align:right;color:var(--mute)}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:.75rem;padding:.85rem 1.25rem;background:var(--acc);color:var(--onacc);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.ghost{background:none;color:var(--acc);padding:.6rem;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#pick{display:block;margin:.5rem auto 0}
+#status{min-height:1.7rem;margin:1rem 0 .25rem;text-align:center;color:var(--mute)}
+#status[data-kind=err]{color:var(--err)}
+#status[data-kind=ok]{color:var(--ok);font-weight:700}
+progress{width:100%;height:.5rem;accent-color:var(--acc)}
+#result{margin-top:1rem}
+video{width:100%;max-height:60vh;border-radius:.75rem;background:#000}
+.actions{display:grid;gap:.5rem;margin:1rem 0}
+ol{padding-inline-start:1.25rem;color:var(--mute);margin:.5rem 0}
+.note{font-size:.85rem;color:var(--mute);text-align:center;margin-top:2rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>جودة</h1>
+<form id="f" class="row" novalidate>
+  <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="الصق رابط المقطع هنا" aria-label="رابط المقطع">
+  <button id="go" type="submit">ابدأ</button>
+</form>
+<input id="file" type="file" accept="video/*" hidden>
+<button id="pick" class="ghost" type="button">أو اختر ملف من جوالك</button>
+<p id="status" role="status" aria-live="polite"></p>
+<progress id="bar" max="1" value="0" hidden></progress>
+<section id="result" hidden>
+  <video id="preview" controls playsinline></video>
+  <div class="actions">
+    <a id="dl" class="btn" download="jawda.mp4">احفظ المقطع</a>
+    <a class="btn" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener noreferrer">افتح TikTok Studio</a>
+  </div>
+  <ol>
+    <li>احفظ المقطع في «الملفات» وليس في الصور.</li>
+    <li>افتح TikTok Studio من المتصفح بوضع سطح المكتب.</li>
+    <li>اختر الملف من «الملفات»، مو من مكتبة الصور.</li>
+  </ol>
+  <button id="again" class="ghost" type="button">مقطع ثاني</button>
+</section>
+<p class="note">المعالجة داخل متصفحك والفيديو ما يُرسل لأي خادم. جودة أداة مستقلة وما لها علاقة بشركة TikTok.</p>
+</main>
+<script src="/ffmpeg/ffmpeg.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
