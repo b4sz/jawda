@@ -48,7 +48,7 @@ async function loadFFmpeg() {
   const f = new FFmpegWASM.FFmpeg();
   f.on('progress', ({ progress }) => { $('bar').value = Math.min(1, Math.max(0, progress)); });
   const base = location.origin + '/ffmpeg/';
-  await f.load({ classWorkerURL: base + '814.ffmpeg.js', coreURL: base + 'ffmpeg-core.js', wasmURL: base + 'ffmpeg-core.wasm' });
+  await f.load({ coreURL: base + 'ffmpeg-core.js', wasmURL: base + 'ffmpeg-core.wasm' });
   ffmpeg = f;
 }
 
@@ -72,7 +72,7 @@ async function run({ blob, ext }) {
     $('preview').src = outUrl; $('dl').href = outUrl; $('result').hidden = false;
     status('تم التجهيز.', 'ok');
   } catch (e) {
-    status(e && e.message ? e.message : 'صار خطأ غير متوقع.', 'err');
+    status(typeof e === 'string' ? 'خطأ في المعالج: ' + e : (e && e.message) || 'صار خطأ غير متوقع.', 'err');
   } finally {
     for (const n of [inName, 'out.mp4']) { try { await ffmpeg.deleteFile(n); } catch {} }
     setBusy(false);
